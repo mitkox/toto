@@ -7,12 +7,15 @@
 
 # Python
 *.pyc
+__pycache__/
+**/__pycache__/
 *.egg/
 *.egg*
 *egg*
 pyx/*.c
 pyx/*.html
 .ipynb_checkpoints
+**/.ipynb_checkpoints/
 
 # OS
 .DS_Store
@@ -58,3 +61,4 @@ env/
 # Cache
 **/.mypy_cache
 **/.pytest_cache
+**/.ruff_cache

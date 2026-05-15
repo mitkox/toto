@@ -5,6 +5,7 @@
 
 import os
 import sys
+from typing import cast
 
 import pytest
 import torch
@@ -12,7 +13,7 @@ from beartype import beartype
 
 from ..helper_functions import set_default_dtype, skip_if_no_xformers
 
-from toto.model.transformer import Transformer
+from toto.model.transformer import Transformer, TransformerLayer
 from toto.model.util import KVCache
 
 skip_if_no_xformers()
@@ -76,7 +77,7 @@ def mock_inputs(request):
         kv_cache = KVCache(
             batch_size=BATCH,
             num_variates=VARIATE,
-            transformer_layers=list(transformer.layers),
+            transformer_layers=cast(list[TransformerLayer], list(transformer.layers)),
             num_layers=6,
             embed_dim=EMBED_DIM,
             num_heads=NUM_HEADS,

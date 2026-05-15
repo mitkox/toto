@@ -13,7 +13,7 @@ from jaxtyping import Bool, Float, Int
 from ..model.distribution import DISTRIBUTION_CLASSES_LOOKUP, DistributionOutput
 from ..model.embedding import PatchEmbedding
 from ..model.scaler import scaler_types
-from ..model.transformer import Transformer
+from ..model.transformer import Transformer, TransformerLayer
 from ..model.util import KVCache
 from .fusion import Fusion
 
@@ -130,7 +130,7 @@ class TotoBackbone(torch.nn.Module):
         )
         self.unembed = torch.nn.Linear(embed_dim, embed_dim * patch_size)
 
-        # TODO[BEN] this doesn't need to be a list
+        # TODO: this does not need to be a list.
         output_distribution_classes_ = [DISTRIBUTION_CLASSES_LOOKUP[c] for c in output_distribution_classes]
         self.output_distribution = output_distribution_classes_[0](embed_dim, **(output_distribution_kwargs or {}))
 
@@ -145,7 +145,7 @@ class TotoBackbone(torch.nn.Module):
         return KVCache(
             batch_size=batch_size,
             num_variates=num_variates,
-            transformer_layers=list(self.transformer.layers),
+            transformer_layers=cast(list[TransformerLayer], list(self.transformer.layers)),
             num_layers=self.num_layers,
             embed_dim=self.embed_dim,
             num_heads=cast(int, self.transformer.layers[0].num_heads),

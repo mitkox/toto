@@ -24,6 +24,7 @@ This repository also hosts the code for evaluating time series models on BOOM (*
   - [Tutorials](#tutorials)
   - [Evaluation](#evaluation)
   - [Requirements](#requirements)
+- [Industrial TUI Demo](#industrial-tui-demo)
 - [dd-unit-scaling](#dd-unit-scaling)
 - [Toto 1.0 (Legacy)](#toto-10-legacy)
 - [BOOM (Benchmark of Observability Metrics)](#boom-benchmark-of-observability-metrics)
@@ -64,7 +65,7 @@ Toto 2.0 is the latest generation, featuring a u-μP-scaled transformer with alt
 ### Installation
 
 ```bash
-pip install "toto-2 @ git+https://github.com/DataDog/toto.git#subdirectory=toto2"
+pip install "toto-2 @ git+https://github.com/mitkox/toto.git#subdirectory=toto2"
 ```
 
 ### Quick Start
@@ -107,6 +108,16 @@ quantiles = model.forecast(
 - Python 3.10+
 - PyTorch 2.5+
 - CUDA-capable device (Ampere generation or newer recommended for optimal performance)
+
+## Industrial TUI Demo
+
+This repository includes a terminal dashboard demo that turns Toto 2.0 probabilistic forecasts into an industrial maintenance decision for a synthetic pump-train scenario.
+
+```bash
+python demo/run.py --model Datadog/Toto-2.0-22m
+```
+
+See [`demo/README.md`](demo/README.md) for GPU options, controls, and live-demo guidance. The full 2.5B checkpoint is the default; use the 22m checkpoint above for faster local rehearsals.
 
 ## dd-unit-scaling
 

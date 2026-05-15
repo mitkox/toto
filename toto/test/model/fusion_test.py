@@ -1,7 +1,9 @@
+from typing import cast
+
 import torch
 
 from toto.model.fusion import Fusion
-from toto.model.transformer import Transformer
+from toto.model.transformer import Transformer, TransformerLayer
 from toto.model.util import KVCache
 
 
@@ -59,7 +61,7 @@ def test_fusion_prepends_only_initial_step_with_kvcache():
     kv_cache = KVCache(
         batch_size=batch,
         num_variates=variate,
-        transformer_layers=list(transformer.layers),
+        transformer_layers=cast(list[TransformerLayer], list(transformer.layers)),
         num_layers=len(transformer.layers),
         embed_dim=embed_dim,
         num_heads=heads,
